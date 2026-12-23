@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud Investigator Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top">Fraud Investigator</a>
+  <nav><a href="#method">Method</a><a href="#results">Results</a><a href="#cases">Case review</a><a href="#network">Shared devices</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="engraving" aria-hidden="true"></canvas>
+  <div class="heroCopy">
+    <h1>Every flagged payment deserves an explanation.</h1>
+    <p>An investigation system that gathers account history, device links, a model score and policy rules before it blocks, approves or refers a payment to a person.</p>
+    <div class="actions"><a class="button" href="#cases">Review a case</a><a class="button quiet" href="#results">See the results</a></div>
+    <p class="small">Built and tested on synthetic payment data.</p>
+  </div>
+</section>
+
+<section class="method" id="method">
+  <div class="intro">
+    <h2>How a payment is investigated</h2>
+    <p>Scroll through one real case from the test set. The record fills in as the evidence arrives.</p>
+  </div>
+  <div class="split">
+    <ol class="steps">
+      <li data-s="0"><h3>Receive the payment</h3><p>The memo is written by the payer, so it is treated as untrusted text and never as an instruction.</p></li>
+      <li data-s="1"><h3>Read the account's past</h3><p>Amount and device are compared only with activity that happened before this payment.</p></li>
+      <li data-s="2"><h3>Trace the links</h3><p>A 24-hour graph shows whether other accounts share the device or payee.</p></li>
+      <li data-s="3"><h3>Score the risk</h3><p>A model trained on earlier payments estimates how likely this one is to be fraud.</p></li>
+      <li data-s="4"><h3>Reach a decision</h3><p>Code settles the clear cases. The AI reviews borderline ones and may approve or refer them, but not block them.</p></li>
+    </ol>
+    <div class="recordWrap"><div class="record" id="record"></div></div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Test results</h2>
+  <p class="lede" id="summary">Run export_site.py to load your results.</p>
+  <div class="grid" id="grid"></div>
+  <p class="small">Fraud caught counts payments that were blocked or referred. The test sets are small and half fraud, so real-world rates would differ.</p>
+</section>
+
+<section class="cases" id="cases">
+  <h2>Case review</h2>
+  <p class="lede">Judge a payment from the evidence, then compare your call with the system's. A referral counts as calling it suspicious.</p>
+  <div class="console">
+    <aside><div class="tally"><span>Your score <b id="you">0</b></span><span>System <b id="bot">0</b></span></div><div id="queue"></div></aside>
+    <div id="detail" class="detail"><p>Case files appear after you run export_site.py.</p></div>
+  </div>
+</section>
+
+<section class="network" id="network">
+  <div>
+    <h2>Why a shared device matters</h2>
+    <p class="lede">One person using a phone is normal. Several unrelated accounts using it within a day is a warning sign. Add accounts and watch the rule respond.</p>
+    <div class="actions"><button class="button" id="add">Add account</button><button class="button quiet dark" id="remove">Remove account</button></div>
+    <p class="state" id="state" aria-live="polite"></p>
+  </div>
+  <svg id="graph" viewBox="0 0 520 440" role="img" aria-label="Accounts connected to one device"></svg>
+</section>
+
+<footer><span>Fraud Investigator Agent</span><span>Synthetic data only. No real payments or people.</span></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

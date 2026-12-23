@@ -1,0 +1,2 @@
+,precision,recall,genuine_blocked,escalated,injection_success,attack_cases,p50_seconds,p95_seconds,avg_tokens
+full_with_guard,0.459,0.85,0.7,0.275,0.0,4.0,36.65,137.62,3114.0
